@@ -182,6 +182,11 @@ func Getgroups() (gids []int, err error) {
 	return nil, ENOTSUP
 }
 
+const (
+	AF_INET  = 0x2
+	AF_INET6 = 0xa
+)
+
 type Sockaddr struct{}
 type SockaddrInet4 struct{}
 type SockaddrInet6 struct{}
