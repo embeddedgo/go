@@ -122,6 +122,32 @@ loop:
 	MOVW   R0, old+8(FP)
 	RET
 
+TEXT ·Or8(SB),NOSPLIT|NOFRAME,$0-5
+	MOVW  addr+0(FP), R1
+	MOVB  v+4(FP), R2
+loop:
+	LDREXB  (R1), R0
+	DMB    MB_ISHST
+	ORR    R2, R0, R4
+	STREXB R4, (R1), R3
+	CMP    $0, R3
+	BNE    loop
+	DMB    MB_ISH
+	RET
+
+TEXT ·And8(SB),NOSPLIT|NOFRAME,$0-5
+	MOVW  addr+0(FP), R1
+	MOVW  v+4(FP), R2
+loop:
+	LDREXB  (R1), R0
+	DMB    MB_ISHST
+	AND    R2, R0, R4
+	STREXB  R4, (R1), R3
+	CMP    $0, R3
+	BNE    loop
+	DMB    MB_ISH
+	RET
+
 // stubs
 
 TEXT ·Loadp(SB),NOSPLIT|NOFRAME,$0-8
