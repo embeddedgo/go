@@ -390,7 +390,7 @@ func irqNum() uint {
 const msp = 4
 const mer = 5
 
-// Use libcall, libcallpc, libcallsp, libcallg, winsyscall, vdsoSP, vdsoPC and mOS
+// Use libcallpc, libcallsp, libcallg, vdsoSP, vdsoPC and mOS
 // to save the second part of thread context. We do not save it on the gorutine
 // stack to avoid waste of memory (need to increasing stack guard for any
 // gorutine stack and there are much more gorutines than threads).
@@ -415,6 +415,8 @@ const (
 )
 
 type mOS struct {
+	// We need to save at most: R4-R11, D8-D15 that is 8 + 8*2 = 24 words.
+	// First 5 words are saved in the m.libcallpc-m.vdsoPC so we need 19 words here.
 	_ [19]uint32
 
 	waitsema uint32 // semaphore for parking on locks
